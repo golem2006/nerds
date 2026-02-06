@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles/styles.css">
+    <link rel="stylesheet" href="styles/modal.css">
+    <title>Nerds</title>
+</head>
+<body>
+    <div class="header-wrapper">
+        <header>
+            <img src="img/svg/nerds-logo.svg" alt="logo">
+            <div class="header-center">
+                <a href="#">Студия</a>
+                <a href="#">Клиенты</a>
+                <a href="./shop.html">Магазин</a>
+                <a href="#">Контакты</a>
+            </div>
+            <div class="cart">
+                <div class="cart" id="auth-button">
+                    <p class="cart">Войти</p>
+                </div>
+                <div class="cart-modal" id="auth-modal">
+                    <p class="strong big marb2vw">Вход</p>
+                    <form action="https://nerds.api/login.php" id="loginForm" method="post" class="col">
+                        <input type="text" name="email" placeholder="Почта">
+                        <input type="password" name="pasw" placeholder="Пароль">
+                        <input type="submit" value="Войти">
+                    </form>
+                    <form action="https://nerds.api/reg.php" id="regForm" method="post" class="col">
+                        <input type="text" name="email" placeholder="Почта">
+                        <input type="text" name="login" placeholder="Логин">
+                        <input type="password" name="pasw" placeholder="Пароль">
+                        <input type="submit" value="Зарегистрироваться">
+                    </form>
+                    <div class="row" id="authChange">Зарегистрироваться</div>
+                </div>
+            </div>
+            <div class="cart">
+                <div class="cart" id="cart-button">
+                    <img src="img/svg/cart-icon.svg" alt="cart">
+                    <p class="cart">Корзина</p>
+                </div>
+                <div class="cart-modal" id="cart-modal">
+                    <p class="strong big marb2vw">Корзина</p>
+                </div>
+            </div>
+        </header>
+        <div class="slider-wrapper">
+            <div class="hero-slide active">
+                <div class="slide-left">
+                    <h3>
+                        Долго, дорого,<br>скрупулезно.
+                    </h3>
+                    <p class="marb2vw">Математически выверенный дизайн<br>для вашего сайта или мобильног</p>
+                    <a href="#" class="slide-button">УЗНАТЬ БОЛЬШЕ</a>
+                </div>
+                <div class="slide-right">
+                    <img src="img/slide1.png" alt="slide1">
+                </div>
+            </div>
+            <div class="hero-slide">
+                <div class="slide-left">
+                    <h3>
+                        Любим математику<br>как никто другой
+                    </h3>
+                    <p class="marb2vw">Никакого креатива, только математические формулы<br>для расчета идеальных пропорций</p>
+                    <a href="#" class="slide-button">УЗНАТЬ БОЛЬШЕ</a>
+                </div>
+                <div class="slide-right">
+                    <img src="img/slide2.png" alt="slide2">
+                </div>
+            </div>
+            <div class="hero-slide">
+                <div class="slide-left">
+                    <h3>
+                        Только ночь,<br>только хардкор
+                    </h3>
+                    <p class="marb2vw">Работать днем, как все? Мы против этого.<br>Ближе к полуночи работа только начинается</p>
+                    <a href="#" class="slide-button">УЗНАТЬ БОЛЬШЕ</a>
+                </div>
+                <div class="slide-right">
+                    <img src="img/slide3.png" alt="slide3">
+                </div>
+            </div>
+        </div>
+        <div class="markers">
+            <div class="marker active" data-id="0">
+                <div class="inside"></div>
+            </div>
+            <div class="marker" data-id="1">
+                <div class="inside"></div>
+            </div>
+            <div class="marker" data-id="2">
+                <div class="inside"></div>
+            </div>
+        </div>
+    </div>
+        
+    <div class="wrapper">
+        <section>
+            <div class="advantages">
+                <div class="card">
+                    <img src="img/advance1.jpg" alt="advance1">
+                    <h4 class="marb2vw">ВЕБ-САЙТЫ</h4>
+                    <p class="marb2vw">Мир никогда не будет прежним после того как увидит ваш сайт!</p>
+                    <a href="#" class="slide-button bgcg">ЗАКАЗАТЬ</a>
+                </div>
+                <div class="card">
+                    <img src="img/advance2.jpg" alt="advance2">
+                    <h4 class="marb2vw">ПРИЛОЖЕНИЯ</h4>
+                    <p class="marb2vw">Покорите топ-10 приложений в AppStore и Google Play</p>
+                    <a href="#" class="slide-button">ЗАКАЗАТЬ</a>
+                </div>
+                <div class="card">
+                    <img src="img/advance3.jpg" alt="advance3">
+                    <h4 class="marb2vw">ПРЕЗЕНТАЦИИ</h4>
+                    <p class="marb2vw">Вы даже не подозреваете,  насколько вы изумительны!</p>
+                    <a href="#" class="slide-button">ЗАКАЗАТЬ</a>
+                </div>
+            </div>
+        </section>
+        <hr>
+        <section>
+            <div class="row spaceBetw">
+                <div class="col w5">
+                    <h2 class="marb2vw">Мы — маленькая, но гордая дизайн-студия из Краснодара.</h2>
+                    <p class="marb2vw">Исповедуем принципы минимализма и чистоты. Ставим математически превыше креатива. Работаем не покладая рук, как роботы</p>
+                    <p class="strong upper marb2vw">Выполняем заказы на разработку:</p>
+                    <p class="marb2vw">— Веб-сайтов любой сложности</p>
+                    <p class="marb2vw">— Мобильных прилложений для iOS и Android</p>
+                    <p>— Слайдшоу и видео для корпоративных презинтаций</p>
+                </div>
+                <div class="col w3">
+                    <img class="nerdsColor marb2vw" src="img/nerdsColor.jpg" alt="nerdsColor">
+                    <p class="textCenter upper strong  marb2vw">с 2004 года Любим точность во всем:</p>
+                    <div class="row about">
+                        <div class="col">
+                            <div class="row">
+                                <div class="giant">146</div>%
+                            </div>
+                            <p>Уровень<br>самоотдачи</p>
+                        </div>
+                        <div class="col">
+                            <div class="row">
+                                <div class="giant">100</div>%
+                            </div>
+                            <p>Соблюдение<br>сроков</p>
+                        </div>
+                        <div class="col">
+                            <div class="row">
+                                <div class="giant">50</div>%
+                            </div>
+                            <p>Минимальная<br>предоплата</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <hr>
+        <section>
+            <div class="row spaceBetw sponsors">
+                <img src="img/logo1.png" alt="logo1">
+                <img src="img/logo2.png" alt="logo2">
+                <img src="img/logo3.png" alt="logo3">
+                <img src="img/logo4.png" alt="logo4">
+            </div>
+        </section>
+        <hr>
+    </div>
+        <section class="w1">
+            <img class="w1" src="img/map.jpg" alt="map">
+        </section>
+    <div class="wrapper">
+        <section class="footer">
+            <div class="col">
+                <p>ДАВАЙТЕ ДРУЖИТЬ!</p>
+                <div class="row iconsBlock">
+                    <a href="#" class="icons">
+                        <img src="img/svg/fb-icon.svg">
+                    </a>
+                    <a href="#" class="icons">
+                        <img src="img/svg/vk-icon.svg">
+                    </a>
+                    <a href="#" class="icons">
+                        <img src="img/svg/insta-icon.svg">
+                    </a>
+                </div>
+            </div>
+            <p class="textCenter upper strong">
+                Давайте дружить, это выгодно!
+            </p>
+            <p class="textCenter">Скидка 10% для друзей из социальных сетей.</p>
+        </section>
+    </div>
+    <div class="contact-modal">
+        <p class="strong giant marb2vw">Напишите нам</p>
+        <form action="php/contact.php" method="post">
+            <div class="row marb2vw modal-row spaceBetw">
+                <div class="col">
+                    <label for="fullName">Ваше имя:</label>
+                    <input type="text" placeholder="Имя Фамилия" name="fullName" id="fullName">
+                </div>
+                <div class="col">
+                    <label for="email">Ваш e-mail:</label>
+                    <input type="email" placeholder="email@example.com" name="email" id="email">
+                </div>
+            </div>
+            <div class="col">
+                <label for="email">Текст письма:</label>
+                <textarea class="form-letter" name="letter" id="letter" cols="15" rows="10" placeholder="В свободной форме"></textarea>
+            </div>
+        </form>
+    </div>
+    <script src="js/slider.js"></script>
+    <script src="js/modal.js"></script>
+</body>
+</html>

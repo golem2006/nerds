@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles/styles.css">
+    <link rel="stylesheet" href="styles/shop.css">
+    <link rel="stylesheet" href="styles/modal.css">
+    <title>Nerds</title>
+</head>
+<body>
+    <div class="header-wrapper">
+        <header>
+            <img src="img/svg/nerds-logo.svg" alt="logo">
+            <div class="header-center">
+                <a href="./index.html">Студия</a>
+                <a href="#">Клиенты</a>
+                <a href="./shop.html">Магазин</a>
+                <a href="#">Контакты</a>
+            </div>
+            <div class="cart">
+                <div class="cart" id="auth-button">
+                    <p class="cart">Войти</p>
+                </div>
+                <div class="cart-modal" id="auth-modal">
+                    <p class="strong big marb2vw">Вход</p>
+                    <form action="https://nerds.api/login.php" id="loginForm" method="post" class="col">
+                        <input type="text" name="email" placeholder="Почта">
+                        <input type="password" name="pasw" placeholder="Пароль">
+                        <input type="submit" value="Войти">
+                    </form>
+                    <form action="https://nerds.api/reg.php" id="regForm" method="post" class="col">
+                        <input type="text" name="email" placeholder="Почта">
+                        <input type="text" name="login" placeholder="Логин">
+                        <input type="password" name="pasw" placeholder="Пароль">
+                        <input type="submit" value="Зарегистрироваться">
+                    </form>
+                    <div class="row" id="authChange">Зарегистрироваться</div>
+                </div>
+            </div>
+            <div class="cart">
+                <div class="cart" id="cart-button">
+                    <img src="img/svg/cart-icon.svg" alt="cart">
+                    <p class="cart">Корзина</p>
+                </div>
+                <div class="cart-modal" id="cart-modal">
+                    <p class="strong big marb2vw">Корзина</p>
+                </div>
+            </div>
+        </header>
+        <section class="textCenter upper strong giant">Магазин готовых шаблонов</section>
+    </div>
+    <div class="container">
+        <!-- Левая колонка: Фильтры (Сайдбар) -->
+        <aside class="sidebar">
+            
+            <!-- Стоимость -->
+            <section class="filter-section cost">
+                <h3 class="section-title">СТОИМОСТЬ:</h3>
+                <div class="slider-area">
+                    <!-- Имитация слайдера -->
+                    <div class="slider-track">
+                        <div class="slider-handle left-handle"></div>
+                        <div class="slider-handle right-handle"></div>
+                    </div>
+                </div>
+                <div class="price-inputs">
+                    <span>ОТ</span>
+                    <input type="text" value="0" class="price-input">
+                    <span>ДО</span>
+                    <input type="text" value="15 000" class="price-input">
+                </div>
+            </section>
+
+            <!-- Сетка -->
+            <section class="filter-section grid-type">
+                <h3 class="section-title">СЕТКА:</h3>
+                <div class="radio-group">
+                    <label><input type="radio" name="grid" checked> Адаптивная</label>
+                    <label><input type="radio" name="grid"> Фиксированная</label>
+                    <label><input type="radio" name="grid"> Резиновая</label>
+                </div>
+            </section>
+
+            <!-- Особенности -->
+            <section class="filter-section features">
+                <h3 class="section-title">ОСОБЕННОСТИ:</h3>
+                <div class="checkbox-group">
+                    <label><input type="checkbox" checked> Слайдер</label>
+                    <label><input type="checkbox"> Блок преимуществ</label>
+                    <label><input type="checkbox" checked> Новости</label>
+                    <label><input type="checkbox"> Галерея</label>
+                    <label><input type="checkbox"> Корзина</label>
+                </div>
+            </section>
+
+            <button class="show-button strong">ПОКАЗАТЬ</button>
+        </aside>
+
+        <!-- Основной контент: Разделен на две основные части по макету -->
+        <main class="content-area">
+            
+            <!-- Верхняя секция контента (Сортировка и главный баннер) -->
+            <section class="top-content">
+                
+                <!-- Сортировка -->
+                <div class="sorting-bar">
+                    <h3 class="section-title">СОРТИРОВАТЬ:</h3>
+                    <div class="sort-options">
+                        <span>ПО ЦЕНЕ</span>
+                        <span>ПО ТИПУ</span>
+                        <span>ПО НАЗВАНИЮ</span>
+                        <span class="dropdown-arrow">&#9660;</span>
+                        <span class="arrow-up">&#9650;</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="middle-content">
+                <div class="catalog-card col">
+                     <div class="catalog-card-top">
+                        <div class="markers">
+                            <div class="marker"></div>
+                            <div class="marker"></div>
+                            <div class="marker"></div>
+                        </div>
+                    </div>
+                    <img src="img/catalog/senoda.jpg" alt="senoda">
+                    <div class="catalog-card-hiden">
+                        <p class="upper strong textCenter marb2vw">SENODA</p>
+                        <p class="textCenter marb2vw">Информационный сайт  для туристов</p>
+                        <a href="#" data-price="9900" data-name="SENODA" class="catalog-card-button slide-button">9 900 руб.</a>
+                    </div>
+                </div>
+                <div class="catalog-card col">
+                    <div class="catalog-card-top">
+                        <div class="markers">
+                            <div class="marker"></div>
+                            <div class="marker"></div>
+                            <div class="marker"></div>
+                        </div>
+                    </div>
+                    <img src="img/catalog/pinkapp.jpg" alt="Pink App">
+                    <div class="catalog-card-hiden">
+                        <p class="upper strong textCenter marb2vw">Pink App</p>
+                        <p class="textCenter marb2vw">Продуктовый лендинг приложения для iOS и Android</p>
+                        <a href="#" data-price="9900" data-name="Pink App" class="catalog-card-button slide-button">9 900 руб.</a>
+                    </div>
+                </div>
+                <div class="catalog-card col">
+                    <div class="catalog-card-top">
+                        <div class="markers">
+                            <div class="marker"></div>
+                            <div class="marker"></div>
+                            <div class="marker"></div>
+                        </div>
+                    </div>
+                    <img src="img/catalog/barb.jpg" alt="Barbershop">
+                    <div class="catalog-card-hiden">
+                        <p class="upper strong textCenter marb2vw">Barbershop</p>
+                        <p class="textCenter marb2vw">Сайт салона красоты. Для мужчин, да.</p>
+                        <a href="#" data-price="9900" data-name="Barbershop" class="catalog-card-button slide-button">9 900 руб.</a>
+                    </div>
+                </div>
+                <div class="catalog-card col">
+                    <div class="catalog-card-top">
+                        <div class="markers">
+                            <div class="marker"></div>
+                            <div class="marker"></div>
+                            <div class="marker"></div>
+                        </div>
+                    </div>
+                    <img src="img/catalog/mishk.jpg" alt="MISHKA">
+                    <div class="catalog-card-hiden">
+                        <p class="upper strong textCenter marb2vw">MISHKA</p>
+                        <p class="textCenter marb2vw">Интернет-магазин  вязаных игрушек</p>
+                        <a href="#" data-price="9900" data-name="MISHKA" class="catalog-card-button slide-button">9 900 руб.</a>
+                    </div>
+                </div>
+                <div class="catalog-card col">
+                    <div class="catalog-card-top">
+                        <div class="markers">
+                            <div class="marker"></div>
+                            <div class="marker"></div>
+                            <div class="marker"></div>
+                        </div>
+                    </div>
+                    <img src="img/catalog/uch.jpg" alt="A Plus">
+                    <div class="catalog-card-hiden">
+                        <p class="upper strong textCenter marb2vw">A Plus</p>
+                        <p class="textCenter marb2vw">Лендинг курсов повышения квалификации</p>
+                        <a href="#" data-price="9900" data-name="A Plus" class="catalog-card-button slide-button">9 900 руб.</a>
+                    </div>
+                </div>
+                <div class="catalog-card col">
+                    <div class="catalog-card-top">
+                        <div class="markers">
+                            <div class="marker"></div>
+                            <div class="marker"></div>
+                            <div class="marker"></div>
+                        </div>
+                    </div>
+                    <img src="img/catalog/kvas.jpg" alt="КВАСТ">
+                    <div class="catalog-card-hiden">
+                        <p class="upper strong textCenter marb2vw">КВАСТ</p>
+                        <p class="textCenter marb2vw">Промо-сайт производителя крафтового кваса</p>
+                        <a href="#" data-price="9900" data-name="КВАСТ" class="catalog-card-button slide-button">9 900 руб.</a>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+        <section class="w1">
+            <img class="w1" src="img/map.jpg" alt="map">
+        </section>
+    <div class="wrapper">    
+        <section class="footer">
+            <p class="textCenter upper strong">
+                Давайте дружить, это выгодно!
+            </p>
+            <p class="textCenter">Скидка 10% для друзей из социальных сетей.</p>
+        </section>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            //localStorage.removeItem('cart');
+            //localStorage.removeItem('userID');
+            // localStorage.setItem('userID', 1);
+            const buyBtns = document.querySelectorAll('.catalog-card-button');
+            
+            buyBtns.forEach(btn => {
+                btn.addEventListener('click', function(event) {
+                    event.preventDefault();
+                    let cartData = localStorage.getItem('cart');
+
+                    // Если в localStorage нет данных ('cart' равно null или пустой строке), используем пустой массив
+                    if (cartData) {
+                        try {
+                            cartData = JSON.parse(cartData);
+                        } catch (e) {
+                            console.error("Ошибка парсинга данных корзины:", e);
+                            cartData = []; // Сброс на пустой массив в случае ошибки парсинга
+                        }
+                    } else {
+                        cartData = [];
+                    }
+
+                    // Добавление нового товара в корзину
+                    const newItem = {
+                        id: cartData.length > 0 ? Math.max(...cartData.map(item => item.id)) + 1 : 0,
+                        name: btn.dataset.name,
+                        price: btn.dataset.price
+                    };
+
+                    cartData.push(newItem);
+
+                    const setData = JSON.stringify(cartData);
+                    localStorage.setItem('cart', setData);
+
+                    rendercart();
+                });
+            });
+        });
+    </script>
+    <script src="js/modal.js"></script>
+</body>
+</html>

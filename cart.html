@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles/styles.css">
+    <link rel="stylesheet" href="styles/shop.css">
+    <title>Nerds</title>
+</head>
+<body>
+    <div class="header-wrapper">
+        <header>
+            <img src="img/svg/nerds-logo.svg" alt="logo">
+            <div class="header-center">
+                <a href="./index.html">Студия</a>
+                <a href="#">Клиенты</a>
+                <a href="./shop.html">Магазин</a>
+                <a href="#">Контакты</a>
+            </div>
+            <div class="cart">
+                <img src="img/svg/cart-icon.svg" alt="">
+                <a href="#">Корзина</a>
+            </div>
+        </header>
+        <section class="textCenter upper strong giant">Магазин готовых шаблонов</section>
+    </div>
+    <div class="wrapper">
+        <section>
+            <h1 class="marb2vw">Корзина</h1>
+            <div id="cart"></div>
+        </section>   
+        <section class="footer">
+            <p class="textCenter upper strong">
+                Давайте дружить, это выгодно!
+            </p>
+            <p class="textCenter">Скидка 10% для друзей из социальных сетей.</p>
+        </section>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const userID = localStorage.getItem('userID');
+            var br = document.createElement('BR');
+            if (!userID) {
+                        var regForm = document.createElement('FORM');
+                        regForm.action = './php/reg.php'; 
+                        regForm.method = 'POST'; 
+                        regForm.style.marginBottom = '15px';
+
+                        var login = document.createElement('INPUT');
+                        login.type = 'text';
+                        login.name = 'login';
+                        login.placeholder = 'Логин';
+                        regForm.appendChild(login);
+                        regForm.appendChild(br);
+
+                        var pasw = document.createElement('INPUT');
+                        pasw.type = 'password';
+                        pasw.name = 'user_id';
+                        pasw.placeholder = 'Пароль';
+                        regForm.appendChild(pasw);
+                        regForm.appendChild(br);
+
+                        var orderButton = document.createElement('BUTTON');
+                        orderButton.type = 'submit';
+                        orderButton.textContent = 'Войти';
+                        orderButton.style.padding = '5px 10px';
+                        orderButton.style.cursor = 'pointer';
+
+                        regForm.appendChild(orderButton);
+
+                        if (cart) {
+                            cart.appendChild(regForm);
+                        }
+            } else {
+
+            
+                const cart = document.getElementById('cart');
+                if (localStorage.getItem('cart')) {
+                    const carts = JSON.parse(localStorage.getItem('cart'));
+                    console.log(carts);
+                    carts.forEach(cartData => {
+                        var p = document.createElement('P');
+                        p.textContent = `Название: ${cartData.name}. Цена: ${cartData.price}`;
+                        cart.appendChild(p);
+
+                            // --- Создание формы заказа ---
+                    
+                            var orderForm = document.createElement('FORM');
+                            // Устанавливаем атрибут действия (action) и метод (method) для отправки
+                            // Замените '#submit-order-url' на реальный URL, куда будут отправляться данные
+                            orderForm.action = './php/order.php'; 
+                            orderForm.method = 'POST'; 
+                            orderForm.style.marginBottom = '15px';
+
+                            // 2. Скрытое поле для Названия товара
+                            var hiddenName = document.createElement('INPUT');
+                            hiddenName.type = 'hidden';
+                            hiddenName.name = 'product_name';
+                            hiddenName.value = cartData.name;
+                            orderForm.appendChild(hiddenName);
+
+                            // 3. Скрытое поле для Цены товара
+                            var hiddenPrice = document.createElement('INPUT');
+                            hiddenPrice.type = 'hidden';
+                            hiddenPrice.name = 'product_price';
+                            hiddenPrice.value = cartData.price;
+                            orderForm.appendChild(hiddenPrice);
+
+                            // 4. Скрытое поле для User ID
+                            var hiddenUserID = document.createElement('INPUT');
+                            hiddenUserID.type = 'hidden';
+                            hiddenUserID.name = 'user_id';
+                            // Если userID не найден, поле будет пустым
+                            hiddenUserID.value = userID || 'guest'; 
+                            orderForm.appendChild(hiddenUserID);
+
+                            // 5. Кнопка "Заказать"
+                            var orderButton = document.createElement('BUTTON');
+                            orderButton.type = 'submit';
+                            orderButton.textContent = 'Заказать';
+                            orderButton.style.padding = '5px 10px';
+                            orderButton.style.cursor = 'pointer';
+
+                            orderForm.appendChild(orderButton);
+
+                            // Добавляем созданную форму в контейнер
+                            if (cart) {
+                                cart.appendChild(orderForm);
+                            }
+                    });
+                } else {
+                    cart.textContent = 'Корзина пуста.';
+                }
+            }
+        })
+    </script>
+</body>
+</html>
